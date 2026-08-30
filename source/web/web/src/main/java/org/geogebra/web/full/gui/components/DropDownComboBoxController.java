@@ -85,20 +85,10 @@ public final class DropDownComboBoxController implements SetLabels, UpDownArrowH
 	 * @param anchor focus anchor
 	 */
 	public void toggleAsDropDown(boolean isFullWidth, Element anchor) {
-		toggleAsDropDown(isFullWidth, anchor, true);
-	}
-
-	/**
-	 * Open or close dropdown.
-	 * @param isFullWidth whether dropdown should have full width
-	 * @param anchor focus anchor
-	 * @param autoFocusOnOpen whether opening should immediately move focus to the selected item.
-	 */
-	public void toggleAsDropDown(boolean isFullWidth, Element anchor, boolean autoFocusOnOpen) {
 		if (isOpened()) {
 			closePopup();
 		} else {
-			showAsDropDown(isFullWidth, anchor, autoFocusOnOpen);
+			showAsDropDown(isFullWidth, anchor);
 		}
 		AriaHelper.setAriaExpanded(parent, isOpened());
 		Dom.toggleClass(parent, "active", isOpened());
@@ -215,17 +205,8 @@ public final class DropDownComboBoxController implements SetLabels, UpDownArrowH
 		dropDown.positionAtBottomAnchor();
 	}
 
-	/**
-	 * Moves focus into the opened popup.
-	 */
-	public void focusOpenedPopup() {
-		if (isOpened()) {
-			dropDown.focusSelectedItem();
-		}
-	}
-
-	private void showAsDropDown(boolean isFullWidth, Element anchor, boolean autoFocusOnOpen) {
-		dropDown.setAutoFocus(autoFocusOnOpen);
+	private void showAsDropDown(boolean isFullWidth, Element anchor) {
+		dropDown.setAutoFocus(true);
 		dropDown.positionAtBottomAnchor();
 		dropDown.setFocusAnchor(anchor);
 		if (isFullWidth) {

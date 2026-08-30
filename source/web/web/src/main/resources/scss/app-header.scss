@@ -3,8 +3,8 @@
 
 .GeoGebraHeader{
 	display: flex;
-	border-bottom: 1px solid #dcdcdc;
-	background-color: rgb(255,255,255);
+	border-bottom: 1px solid var(--ggb-border);
+	background-color: var(--ggb-surface);
 	padding: 4px;
 	-webkit-user-select: none;
 	user-select: none;
@@ -58,6 +58,13 @@
 	display: flex;
 }
 
+[data-theme="dark"] .GeoGebraHeader .appName,
+[data-theme="dark"] .GeoGebraHeader ul a,
+[data-theme="dark"] .GeoGebraHeader a,
+[data-theme="dark"] .GeoGebraHeader .links {
+	color: var(--ggb-text-primary);
+}
+
 .compact.GeoGebraHeader .appName,
 .smallScreen.GeoGebraHeader .appName {
 	display: none;
@@ -84,6 +91,58 @@
 	display: flex;
 	min-height: 64px;
 	align-items: center;
+}
+
+.GeoGebraHeader .themeToggleButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin: 12px 8px 12px 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--ggb-text-secondary);
+	cursor: pointer;
+	transition: background-color 150ms ease, color 150ms ease;
+
+	svg {
+		fill: currentColor;
+	}
+
+	.icon-sun {
+		display: none;
+	}
+
+	&:hover,
+	&:focus-visible {
+		background-color: var(--ggb-neutral-200);
+		color: var(--ggb-text-primary);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--ggb-dark-color);
+		outline-offset: 2px;
+	}
+
+	&.active {
+		color: var(--ggb-text-primary);
+	}
+}
+
+[data-theme="dark"] .GeoGebraHeader .themeToggleButton {
+	.icon-moon {
+		display: none;
+	}
+
+	.icon-sun {
+		display: inline-flex;
+	}
+}
+
+.compact.GeoGebraHeader .themeToggleButton,
+.smallScreen.GeoGebraHeader .themeToggleButton {
+	margin: 4px 6px;
 }
 
 .GeoGebraFrame button {

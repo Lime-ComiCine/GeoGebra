@@ -18,7 +18,7 @@ $menuWidth: 320px;
 		z-index: z-index.$z-main-menu-floating;
 		height: 100%;
 		width: $menuWidth;
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		transition-property: left;
 		overflow: auto;
 		overflow-x: hidden;
@@ -111,7 +111,7 @@ $menuWidth: 320px;
 	}
 
 	.headerDivider {
-		border-bottom: solid #E4E4E4 1px;
+		border-bottom: solid var(--ggb-neutral-300) 1px;
 	}
 
 	.titleHeader {
@@ -121,7 +121,7 @@ $menuWidth: 320px;
 	}
 
 	.headeredMenuView {
-		background-color: white;
+		background-color: var(--ggb-surface);
 		width: 100%;
 		height: 100%;
 

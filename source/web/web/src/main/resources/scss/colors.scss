@@ -19,9 +19,9 @@ $teal-default: #008475;
 /* #00A8A8;*/
 $teal-dark: #006758;
 /*#008475;*/
-$gray: #CCCCCC;
-$classic-toolbar-bg: #F8F8F8;
-$selected-tool-text: #333333;
+$gray: var(--ggb-neutral-500);
+$classic-toolbar-bg: var(--ggb-toolbar-bg);
+$selected-tool-text: var(--ggb-text-primary);
 /* toolbar color in exam mode by cheating */
 $exam-red: #D32F2F;
 $exam-lock: #007AFF;
@@ -37,12 +37,12 @@ $toolbar-header-light5: #6e6eff;
 $toolbar-header-light5-dark10: #5555e6;
 $toolbar-header-54: rgba(97,97,255,0.54);
 $toolbar-menu-hover: #ffff00;
-$tool-border: #dcdcdc;
-$burger-menu-border: #cccccc;
-$button-border: rgb(169, 169, 169);
-$marble-border: #ccccff;
+$tool-border: var(--ggb-border);
+$burger-menu-border: var(--ggb-border-strong);
+$button-border: var(--ggb-border-strong);
+$marble-border: var(--ggb-selection-bg);
 $input-border: #6161ff;
-$selected-menuitem-background: #eeeeee;
+$selected-menuitem-background: var(--ggb-surface-hover);
 $zoomBtnBckg: #525659;/*#777*/
 $snackbar-background: #212121;
 $toast-background: #757575;
@@ -50,12 +50,12 @@ $popup-shadow: rgba(102,102,102,0.3); // used for dyn stylebar and preview point
 $material-black900: #212121;
 $focus-black: $material-black900;
 $white-5-overlay: #F5F5F5;
-$dialog-text-btn-hover: #6b6b6b;
-$disabled-contained-btn-bg: #E4E4E4;
-$disabled-contained-btn-col: rgba(0,0,0,0.38);
-$disabled-text-btn-col: rgba(0,0,0,0.38);
+$dialog-text-btn-hover: var(--ggb-text-secondary);
+$disabled-contained-btn-bg: var(--ggb-neutral-300);
+$disabled-contained-btn-col: var(--ggb-text-disabled);
+$disabled-text-btn-col: var(--ggb-text-disabled);
 $purple-highlight: #ebe7f8;
-$hover-calc-btn-bg: #e5e5e5;
+$hover-calc-btn-bg: var(--ggb-neutral-200);
 $mebis-text-btn-col: #277ea6;
 
 $red: rgb(255,0,0);
@@ -98,9 +98,9 @@ $black-04: rgba(0,0,0,0.04);
 
 $preview-border: rgba(51,51,51,.2);
 
-$text-primary: $black-87;
-$text-secondary: $black-54;
-$text-disabled: rgba(0,0,0,0.38);
+$text-primary: var(--ggb-text-primary);
+$text-secondary: var(--ggb-text-secondary);
+$text-disabled: var(--ggb-text-disabled);
 
 $text-light-primary: $white;
 $text-light-secondary: $white-70;
@@ -119,6 +119,104 @@ $slider-track-focus: rgba(0, 0, 0, 0.6);
  --ggb-light-color: #{$purple-light};
  --ggb-selection-color: #{$purple-default-20};
  --ggb-button-border-radius: 20px;
+
+	--ggb-surface: #ffffff;
+	--ggb-surface-1: #f8f8f8;
+	--ggb-surface-2: #fafafa;
+	--ggb-surface-3: #f5f5f5;
+	--ggb-surface-hover: #ececec;
+	--ggb-selection-bg: #ccccff;
+	--ggb-border: #dcdcdc;
+	--ggb-border-strong: #b4b3ba;
+	--ggb-text-primary: rgba(0, 0, 0, 0.87);
+	--ggb-text-secondary: rgba(0, 0, 0, 0.54);
+	--ggb-text-disabled: rgba(0, 0, 0, 0.38);
+	--ggb-neutral-0: #ffffff;
+	--ggb-neutral-100: #fafafc;
+	--ggb-neutral-200: #f3f2f7;
+	--ggb-neutral-300: #e6e6eb;
+	--ggb-neutral-400: #d1d0d6;
+	--ggb-neutral-500: #b4b3ba;
+	--ggb-neutral-600: #85848a;
+	--ggb-neutral-700: #6e6d73;
+	--ggb-neutral-800: #2f2f33;
+	--ggb-neutral-900: #1c1c1f;
+	--ggb-toolbar-bg: #f8f8f8;
+	--ggb-input-background: #ffffff;
+	--ggb-input-border: #d7d7d7;
+	--ggb-surface-dark: #2f2f33;
+}
+
+[data-theme="dark"] {
+	--ggb-primary-color: #a397fc;
+	--ggb-primary-variant-color: #3b337a;
+	--ggb-dark-color: #a397fc;
+	--ggb-light-color: #3b337a;
+	--ggb-selection-color: rgba(163, 151, 252, 0.24);
+
+	--ggb-surface: #17171b;
+	--ggb-surface-1: #1c1c20;
+	--ggb-surface-2: #202025;
+	--ggb-surface-3: #26262c;
+	--ggb-surface-hover: #303038;
+	--ggb-selection-bg: rgba(81, 69, 168, 0.42);
+	--ggb-border: #3a3a42;
+	--ggb-border-strong: #66666f;
+	--ggb-text-primary: rgba(245, 245, 247, 0.92);
+	--ggb-text-secondary: rgba(245, 245, 247, 0.66);
+	--ggb-text-disabled: rgba(245, 245, 247, 0.38);
+	--ggb-neutral-0: #ffffff;
+	--ggb-neutral-100: #1e1e22;
+	--ggb-neutral-200: #2a2a30;
+	--ggb-neutral-300: #3a3a42;
+	--ggb-neutral-400: #50505a;
+	--ggb-neutral-500: #767680;
+	--ggb-neutral-600: #a2a2ab;
+	--ggb-neutral-700: #c8c8d0;
+	--ggb-neutral-800: #e4e4ea;
+	--ggb-neutral-900: #f5f5f7;
+	--ggb-toolbar-bg: #1c1c20;
+	--ggb-input-background: #202025;
+	--ggb-input-border: #4a4a52;
+	--ggb-surface-dark: #2f2f33;
+	color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--ggb-primary-color: #a397fc;
+		--ggb-primary-variant-color: #3b337a;
+		--ggb-dark-color: #a397fc;
+		--ggb-light-color: #3b337a;
+		--ggb-selection-color: rgba(163, 151, 252, 0.24);
+
+		--ggb-surface: #17171b;
+		--ggb-surface-1: #1c1c20;
+		--ggb-surface-2: #202025;
+		--ggb-surface-3: #26262c;
+		--ggb-surface-hover: #303038;
+		--ggb-selection-bg: rgba(81, 69, 168, 0.42);
+		--ggb-border: #3a3a42;
+		--ggb-border-strong: #66666f;
+		--ggb-text-primary: rgba(245, 245, 247, 0.92);
+		--ggb-text-secondary: rgba(245, 245, 247, 0.66);
+		--ggb-text-disabled: rgba(245, 245, 247, 0.38);
+		--ggb-neutral-0: #ffffff;
+		--ggb-neutral-100: #1e1e22;
+		--ggb-neutral-200: #2a2a30;
+		--ggb-neutral-300: #3a3a42;
+		--ggb-neutral-400: #50505a;
+		--ggb-neutral-500: #767680;
+		--ggb-neutral-600: #a2a2ab;
+		--ggb-neutral-700: #c8c8d0;
+		--ggb-neutral-800: #e4e4ea;
+		--ggb-neutral-900: #f5f5f7;
+		--ggb-toolbar-bg: #1c1c20;
+		--ggb-input-background: #202025;
+		--ggb-input-border: #4a4a52;
+		--ggb-surface-dark: #2f2f33;
+		color-scheme: dark;
+	}
 }
 
 $mow_primary: var(--ggb-primary-color);
@@ -127,25 +225,25 @@ $mow_dark: var(--ggb-dark-color);
 $mow_light: var(--ggb-light-color);
 $mow_selection_color: var(--ggb-selection-color);
 
-$mow_grey_button: #f5f5f5;
-$mow_card_background: #fafafa;
-$mow_card_background_hover: #e5e5e5;
+$mow_grey_button: var(--ggb-surface-3);
+$mow_card_background: var(--ggb-surface-3);
+$mow_card_background_hover: var(--ggb-surface-hover);
 
-$menu-focus-default: #ccf;
+$menu-focus-default: var(--ggb-selection-bg);
 
-$mow_pdf_dialog_border: #999999;
+$mow_pdf_dialog_border: var(--ggb-border-strong);
 $mow_pdf_left_right_hover: $mow_card_background_hover;
 
 $mow_material_card_bgd: $mow_card_background;
-$mow_white_hover: #f5f5f5;
+$mow_white_hover: var(--ggb-surface-3);
 $teal-default-hover: #3DA196;
 $teal-default-20: rgba(0, 132, 117, 0.2);
-$tableview-header: #f5f5f5;
+$tableview-header: var(--ggb-surface-3);
 $tableview-error: #b00020;
 $tableview-toast: #616161;
-$input-field-border: #d7d7d7;
+$input-field-border: var(--ggb-input-border);
 
-$switcher-off-track: #c5c5c5;
-$switcher-off-thumb: #f1f1f1;
+$switcher-off-track: var(--ggb-neutral-400);
+$switcher-off-thumb: var(--ggb-surface-3);
 
 $cursor-overlay-select: #accef7;

@@ -79,7 +79,7 @@ $shadow: 0px 0px 2px rgba(204, 204, 204, 0.5); // used for header, footer, views
 		}
 
 		::-webkit-scrollbar-thumb {
-			background-color: #999999;
+			background-color: var(--ggb-neutral-500);
 		}
 
 		::-webkit-scrollbar-track {
@@ -116,7 +116,7 @@ $shadow: 0px 0px 2px rgba(204, 204, 204, 0.5); // used for header, footer, views
 			.toolbar_button {
 				border-radius: 5px;
 				border: 1px solid colors.$tool-border;
-				background-color: colors.$white;
+				background-color: var(--ggb-surface);
 				padding: 3px;
 				width: 32px;
 				height: 32px;
@@ -167,7 +167,7 @@ $shadow: 0px 0px 2px rgba(204, 204, 204, 0.5); // used for header, footer, views
 					z-index: z-index.$z-toolbar-classic-submenu;
 					border-radius: 10px;
 					padding-top: 3px !important;
-					background-color: colors.$white-90;
+					background-color: var(--ggb-surface-2);
 					box-shadow: menu-styles.$shadow_dark;
 					overflow-y: auto;
 					overflow-x: hidden;
@@ -243,7 +243,7 @@ $shadow: 0px 0px 2px rgba(204, 204, 204, 0.5); // used for header, footer, views
 			.submenu_button {
 				border-radius: 5px;
 				border: 1px solid colors.$tool-border;
-				background-color: colors.$white;
+				background-color: var(--ggb-surface);
 				padding: 3px;
 				width: 32px;
 				height: 32px;
@@ -404,7 +404,7 @@ $shadow: 0px 0px 2px rgba(204, 204, 204, 0.5); // used for header, footer, views
 			z-index: z-index.$z-dialog-over-keyboard;
 			border-radius: 10px;
 			padding: 5px;
-			background-color: colors.$white-90;
+			background-color: var(--ggb-surface-2);
 			box-shadow: menu-styles.$shadow_dark;
 
 			.arrowSubmenu {

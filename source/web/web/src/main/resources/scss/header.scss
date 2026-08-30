@@ -21,7 +21,7 @@ $button_hover_transition: background-color 0.15s;
 		top: 0px;
 		left: 0px;
 		width: 100%;
-		background-color: white;
+		background-color: var(--ggb-surface);
 		box-shadow: $header_shadow;
 		z-index: z-index.$z-open-file-view-header;
 		

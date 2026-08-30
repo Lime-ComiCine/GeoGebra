@@ -18,7 +18,7 @@
 	.spreadsheetEditor {
 		position: absolute;
 		border-radius: 0;
-		background: white;
+		background: var(--ggb-surface);
 		border: 2px purple(600) solid;
 		box-sizing: border-box;
 	}

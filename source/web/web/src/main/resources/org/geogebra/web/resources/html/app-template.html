@@ -3,6 +3,7 @@
 <head>
 	<meta charset="utf-8" />
 	<title><!--TITLE--></title>
+	<meta name="color-scheme" content="light dark">
 	<link rel="shortcut icon" href="<!--ICON-->" type="image/x-icon">
 	<link rel="icon" href="<!--ICON-->" type="image/x-icon">
 	<meta property="og:title" content="<!--TITLE-->" />
@@ -17,6 +18,40 @@ var prerelease = false;
 var startDelay = 0;
 var translation = {};
 var codebase = "<!--CODEBASE-->";
+</script>
+<script>
+(function() {
+	var key = "GeoGebraDarkMode";
+	var saved = null;
+	var media = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+	try {
+		saved = window.localStorage.getItem(key);
+	} catch (e) {
+		saved = null;
+	}
+	function currentTheme() {
+		if (saved === "dark" || saved === "light") {
+			return saved;
+		}
+		return media && media.matches ? "dark" : "light";
+	}
+	function applyTheme() {
+		document.documentElement.setAttribute("data-theme", currentTheme());
+	}
+	applyTheme();
+	if (media) {
+		var onChange = function() {
+			if (!saved) {
+				applyTheme();
+			}
+		};
+		if (media.addEventListener) {
+			media.addEventListener("change", onChange);
+		} else if (media.addListener) {
+			media.addListener(onChange);
+		}
+	}
+}());
 </script>
 <!--PLATFORM SPECIFIC CODE-->
 <script>
@@ -495,4 +530,3 @@ document.isChromeWebapp = function isChromeWebapp() {
 </body>
 <!--FIREBASE-->
 </html>
-

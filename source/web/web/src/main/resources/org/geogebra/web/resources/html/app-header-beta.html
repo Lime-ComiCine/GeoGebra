@@ -1,4 +1,75 @@
 <script>
+var _ggbThemeInit = function() {
+	var key = "GeoGebraDarkMode";
+	var saved = null;
+	var media = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+	function readSaved() {
+		try {
+			saved = window.localStorage.getItem(key);
+		} catch (e) {
+			saved = null;
+		}
+	}
+
+	function getTheme() {
+		if (saved === "dark" || saved === "light") {
+			return saved;
+		}
+		return media && media.matches ? "dark" : "light";
+	}
+
+	function applyTheme() {
+		var theme = getTheme();
+		document.documentElement.setAttribute("data-theme", theme);
+		if (document.body) {
+			document.body.classList.toggle("ggb-dark", theme === "dark");
+		}
+		var btn = document.getElementById("themeToggle");
+		if (btn) {
+			var isDark = theme === "dark";
+			btn.setAttribute("aria-checked", isDark ? "true" : "false");
+			btn.setAttribute("title", isDark ? "Switch to light theme" : "Switch to dark theme");
+			btn.classList.toggle("active", isDark);
+		}
+	}
+
+	function toggleTheme() {
+		saved = getTheme() === "dark" ? "light" : "dark";
+		try {
+			window.localStorage.setItem(key, saved);
+		} catch (e) {
+			// localStorage is unavailable; keep the toggle for this page only
+		}
+		applyTheme();
+	}
+
+	readSaved();
+	applyTheme();
+	document.addEventListener("DOMContentLoaded", function() {
+		var btn = document.getElementById("themeToggle");
+		if (btn) {
+			btn.addEventListener("click", toggleTheme);
+		}
+		applyTheme();
+	});
+	if (media) {
+		if (media.addEventListener) {
+			media.addEventListener("change", function() {
+				if (!saved) {
+					applyTheme();
+				}
+			});
+		} else if (media.addListener) {
+			media.addListener(function() {
+				if (!saved) {
+					applyTheme();
+				}
+			});
+		}
+	}
+}();
+
 var showHeader = !(window.isEmbed && window.isEmbed());
 defaultParams.marginTop = showHeader ? 64 : 0;
 if (appID == "scientific") {
@@ -47,6 +118,15 @@ window.addEventListener("resize", ggbHeaderResize);
 </div>
 <div id="suiteAppPicker" ></div>
 <div class="buttons" id="buttonsID">
+<button id="themeToggle" class="themeToggleButton" type="button" role="switch" aria-checked="false" aria-label="Toggle dark mode" title="Toggle dark mode">
+	<svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+		<path d="M12 3a9 9 0 1 0 9 9c0-.4 0-.8-.1-1.2A7 7 0 0 1 12 3Z" fill="currentColor"/>
+	</svg>
+	<svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+		<circle cx="12" cy="12" r="4" fill="currentColor"/>
+		<path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+	</svg>
+</button>
 <!--SHARE-BUTTON-->
 <!--SIGNIN-BUTTON-->
 </div>

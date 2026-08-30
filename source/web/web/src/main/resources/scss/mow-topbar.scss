@@ -8,7 +8,7 @@
 		position: relative;
 		display: inline-flex;
 		gap: 8px;
-		background-color: white;
+		background-color: var(--ggb-surface);
 		border-bottom: 1px solid neutral(300);
 		box-sizing: border-box;
 		z-index: z-index.$z-top-bar;

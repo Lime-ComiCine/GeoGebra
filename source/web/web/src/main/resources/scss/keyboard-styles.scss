@@ -1,3 +1,4 @@
+@use 'colors';
 @use 'colorMap' as *;
 
 $tab123-width: 644px;
@@ -81,7 +82,7 @@ $tab123-width: 644px;
 	.TabbedKeyBoard.KeyBoard {
 		padding-top: 0;
 		background-color: neutral("200");
-		box-shadow: 0px -2px 4px 0px #1C1C1F26;
+		box-shadow: 0px -2px 4px 0px #1c1c1f26;
 		
 		&.detached {
 			position: fixed;
@@ -113,13 +114,13 @@ $tab123-width: 644px;
 		}
 
 		&.ripple:after {
-			background-image: radial-gradient(circle, #aaa 10%, transparent 10.01%);
+			background-image: radial-gradient(circle, var(--ggb-neutral-500) 10%, transparent 10.01%);
 		}
 	}
 
 	.KeyBoard.TabbedKeyBoard .KeyBoardButton {
 		height: 40px;
-		background-color: white;
+		background-color: var(--ggb-surface);
 		border-radius: 8px;
 		display: flex;
 		align-items: center;

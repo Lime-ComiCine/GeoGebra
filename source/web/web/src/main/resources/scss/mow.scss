@@ -73,7 +73,7 @@
 		  position: absolute;
 		  width: 100%;
 		  top: 45px;
-		  background-color: colors.$white !important;
+		  background-color: var(--ggb-surface) !important;
 
 		  .menuPanel {
 			width: 267px !important;
@@ -167,7 +167,7 @@
 		top: 48px;
 		right: 0px;
 		border-left: 1px solid neutral(300);
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		z-index: z-index.$z-page-control-panel;
 		height: calc(100% - 48px);
 		width: $pagecontrolpanelWidth;
@@ -245,7 +245,7 @@
 		border-radius: 12px;
 		box-sizing: border-box;
 		border: 2px solid neutral(300);
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		transition: box-shadow .25s;
 		cursor: pointer;
 
@@ -267,7 +267,7 @@
 			flex-direction: column;
 			border-bottom-right-radius: 12px;
 			border-bottom-left-radius: 12px;
-			background-color: colors.$white-80;
+			background-color: var(--ggb-surface);
 
 			.cardTitle {
 				width: 134px;

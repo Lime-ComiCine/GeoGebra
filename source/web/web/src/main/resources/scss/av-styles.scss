@@ -75,7 +75,7 @@
 		transition: color .25s;
 
 		&::-webkit-scrollbar-track {
-			background: colors.$white;
+			background: var(--ggb-surface);
 		}
 		&::-webkit-scrollbar-thumb {
 			box-shadow: inset 0 0 0 10px;
@@ -352,7 +352,7 @@
 	}
 
 	.more {
-		background: colors.$white;
+		background: var(--ggb-surface);
 		margin-top: 12px;
 		opacity: 0.54;
 		transition: 0.3s ease;
@@ -385,7 +385,7 @@
 	.newRadioButtonTreeItemParent {
 		/* to override GWT nonsense */
 		display: block !important;
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		border-top: colors.$tool-border solid 1px;
 		border-bottom: colors.$tool-border solid 1px;
 

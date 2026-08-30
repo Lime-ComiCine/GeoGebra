@@ -1,0 +1,15 @@
+.DS_Store
+
+# Local build and generated artifacts
+/build/
+**/build/
+**/war/
+**/extras/
+**/.gradle/
+node_modules/
+
+# Icon build outputs (recreated by build-icon.sh)
+/GeoGebra.icon/dist/
+
+# Local patches/process artifacts
+*.rej

@@ -14,8 +14,8 @@
 	}
 
 	.geogebraweb-table-spreadsheet td {
-		border-right: 1px solid #CCCCCC;
-		border-bottom: 1px solid #CCCCCC;
+		border-right: 1px solid var(--ggb-neutral-500);
+		border-bottom: 1px solid var(--ggb-neutral-500);
 		overflow: hidden;
 		padding: 2px 4px;
 		white-space: nowrap;
@@ -32,8 +32,8 @@
 	}
 
 	.geogebraweb-table-spreadsheet.upperCorner td {
-		background-color: #F8F8F8;
-		color: #F8F8F8 !important;
+		background-color: var(--ggb-toolbar-bg);
+		color: var(--ggb-toolbar-bg) !important;
 	}
 	
 	.geogebraweb-table-spreadsheet td.SVCenterTD {
@@ -63,17 +63,17 @@
 		padding-left: 0px;
 		padding-right: 0px;
 		text-align: center;
-		background-color: #F8F8F8;
+		background-color: var(--ggb-toolbar-bg);
 	}
 	
 	.geogebraweb-table-spreadsheet td.SVheader.selected {
-		background-color: #CCCCFF;
-		color: #333333;
-		border-color: #999999;
+		background-color: var(--ggb-selection-bg);
+		color: var(--ggb-text-primary);
+		border-color: var(--ggb-neutral-500);
 	}
 	
 	.geogebraweb-table-spreadsheet-lowerLeftCorner {
-		border-right: 1px solid #CCCCCC;
+		border-right: 1px solid var(--ggb-neutral-500);
 		padding: 0px 0px;
 	}
 
@@ -161,7 +161,7 @@
 	}
 	
 	.SpreadsheetWrapView {
-		background-color: #FFFFFF;
+		background-color: var(--ggb-surface);
 	}
 
 	.spreadsheetDot {

@@ -1,6 +1,8 @@
 // neutral shades
-$neutrals: ("0": #FFFFFF, "100": #FAFAFC, "200": #F3F2F7, "300": #E6E6EB, "400": #D1D0D6,
-	"500": #B4B3BA, "600": #85848A, "700": #6E6D73, "800": #2F2F33, "900": #1C1C1F);
+$neutrals: ("0": var(--ggb-neutral-0), "100": var(--ggb-neutral-100), "200": var(--ggb-neutral-200),
+	"300": var(--ggb-neutral-300), "400": var(--ggb-neutral-400), "500": var(--ggb-neutral-500),
+	"600": var(--ggb-neutral-600), "700": var(--ggb-neutral-700), "800": var(--ggb-neutral-800),
+	"900": var(--ggb-neutral-900));
 
 // purple shades: #600 is our primary color
 $purples: ("100": #F3F0FF, "200": #D2CCFF, "300": #B9B1FC, "400": #A397FC,
@@ -11,5 +13,5 @@ $purples: ("100": #F3F0FF, "200": #D2CCFF, "300": #B9B1FC, "400": #A397FC,
 }
 
 @function neutral($val) {
-	@return map-get($neutrals, #{$val});
+	@return var(--ggb-neutral-#{$val});
 }

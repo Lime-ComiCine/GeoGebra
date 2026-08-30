@@ -32,7 +32,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 		gap: 4px;
 		border-radius: 24px;
 		padding: 6px 8px;
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		box-shadow: 0 2px 12px -1px rgba(133, 132, 138, 0.12), 0 1px 6px 0 rgba(133, 132, 138, 0.08);
 
 		&.noContextBtn {
@@ -44,7 +44,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 			text-align: center;
 			border-radius: 2px;
 			border: neutral(500) solid 1px;
-			background-color: colors.$white;
+			background-color: var(--ggb-surface);
 			width: 24px;
 			height: 24px;
 			margin-left: 0px;
@@ -219,7 +219,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 	.matPopupPanel {
 		border-radius: 2px;
 		padding: 5px !important;
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		box-shadow: 0 0 2px 1px colors.$tool-border;
 		z-index: z-index.$z-dialog-over-keyboard;
 		min-height: 30px;
@@ -277,7 +277,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 						padding-left: 8px;
 						margin-bottom: 2px;
 						border: none;
-						border-bottom: 1px solid #dcdcdc;
+						border-bottom: 1px solid var(--ggb-border);
 						background: transparent;
 						box-shadow: none;
 						border-radius: 0px !important;
@@ -323,7 +323,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 
 					&:hover {
 						opacity: 1;
-						background-color: colors.$white-90;
+						background-color: var(--ggb-surface-2);
 					}
 				}
 			 }
@@ -352,7 +352,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 			width: 36px;
 			height: 36px;
 			margin-bottom: 8px;
-			background-color: colors.$white;
+			background-color: var(--ggb-surface);
 			border-radius: 50%;
 			box-shadow: 0 1px 3px 0 colors.$black-20, 0 1px 1px 0 colors.$black-14, 0 2px 1px -1px colors.$black-12;
 			cursor: pointer;
@@ -466,8 +466,8 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 	input[type="text"], input[type="number"], .gwt-TextBox,
 	select, textarea,
 	.gwt-TextArea, .gwt-SuggestBox {
-		border: #DCDCDC solid 1px;
-		background: #FFFFFF;
+		border: var(--ggb-border) solid 1px;
+		background: var(--ggb-surface);
 		padding: 4px 5px;
 		color: neutral(900);
 		border-radius: 5px;
@@ -532,7 +532,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 	}
 
 	.InputTreeItem .hasCursorPermanent {
-		border-color: #DCDCDC;
+		border-color: var(--ggb-border);
 	}
 
 	/* Slider top row: no extra padding*/
@@ -574,7 +574,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 
 	.SymbolTablePopup {
 		z-index: z-index.$z-dialog-over-keyboard;
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		border-radius: 0px;
 		padding: 16px;
 		-webkit-box-shadow: 0 2px 10px rgba(0,0,0,.2);
@@ -590,7 +590,7 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 		}
 
 		.SymbolTable td:hover, .GeoGebraFrame .SymbolTable td.focus {
-			background: colors.$white;
+			background: var(--ggb-surface);
 			color: colors.$teal-light;
 		}
 	}
@@ -730,6 +730,6 @@ $fullscreenBtn-transition: bottom 250ms cubic-bezier(0.4, 0, 1, 1) 0ms;
 	top: 10%;
 	left: 10%;
 	border: 7px solid rgba(0, 0, 0, 0.5);
-	background: #FFF;
+	background: var(--ggb-surface);
 	z-index: 100000000;
 }

@@ -29,7 +29,7 @@
 		/* push the scrollbar down so that ::after can kill it*/
 		padding-bottom: 18px;
 		/* may need to hide blue selected background */
-		background-color: white;
+		background-color: var(--ggb-surface);
 	}
 
 	.InputTreeItem * {
@@ -73,7 +73,7 @@
 	hr {
 		height: 0;
 		border: none;
-		border-bottom: 1px solid #DCDCDC;
+		border-bottom: 1px solid var(--ggb-border);
 	}
 
 	.clear {
@@ -116,8 +116,8 @@
 
 	.gwt-Button.minor {
 		border-radius: 5px;
-		border: 1px solid #999999;
-		color: #666666;
+		border: 1px solid var(--ggb-neutral-500);
+		color: var(--ggb-text-secondary);
 		background: none;
 		font-size: 110%;
 		padding: 4px 15px;
@@ -126,24 +126,24 @@
 	}
 
 	.gwt-Button.minor:hover {
-		color: #666666 !important;
+		color: var(--ggb-text-secondary) !important;
 		background-color: rgba(204, 204, 204, 0.2);
 	}
 
 	.gwt-Button.minor:active {
-		border: 1px inset #999999;
+		border: 1px inset var(--ggb-neutral-500);
 		background-color: rgba(204, 204, 204, 0.2);
 	}
 
 	.gwt-Button.minor[disabled="disabled"]:hover,
 	.gwt-Button.minor[disabled="disabled"]:active {
-		border: 1px solid #999999;
+		border: 1px solid var(--ggb-neutral-500);
 		background-color: transparent;
 	}
 
 	.buttonPanel .button:active,
 	.headerbar .headerSecond .signInButton:active {
-		border: 1px inset #6666FF;
+		border: 1px inset #6666ff;
 		background-color: rgba(204, 204, 255, 0.2);
 	}
 
@@ -174,23 +174,23 @@
 	}
 
 	.gwt-Frame {
-		border-top: 2px solid #666;
-		border-left: 2px solid #666;
-		border-right: 2px solid #bbb;
-		border-bottom: 2px solid #bbb;
+		border-top: 2px solid var(--ggb-text-secondary);
+		border-left: 2px solid var(--ggb-text-secondary);
+		border-right: 2px solid var(--ggb-border-strong);
+		border-bottom: 2px solid var(--ggb-border-strong);
 	}
 
 	.gwt-HorizontalSplitPanel .hsplitter {
 		cursor: move;
 		border: 0;
-		background: #e7e7e7;
+		background: var(--ggb-surface-3);
 		line-height: 0;
 	}
 
 	.gwt-VerticalSplitPanel .vsplitter {
 		cursor: move;
 		border: 0;
-		background: #e7e7e7;
+		background: var(--ggb-surface-3);
 		line-height: 0;
 	}
 
@@ -215,13 +215,13 @@
 		padding: 0;
 		margin: 0;
 		border: 0;
-		background: white;
+		background: var(--ggb-surface);
 	}
 
 	.gwt-MenuBar-horizontal .gwt-MenuItemSeparator .menuSeparatorInner {
 		width: 1px;
 		height: 1px;
-		background: white;
+		background: var(--ggb-surface);
 	}
 
 	.gwt-MenuBarPopup {
@@ -231,13 +231,13 @@
 
 	.gwt-PasswordTextBox {
 		padding: 5px 4px;
-		border: 1px solid #ccc;
-		border-top: 1px solid #999;
+		border: 1px solid var(--ggb-neutral-500);
+		border-top: 1px solid var(--ggb-neutral-500);
 		font-size: 100%;
 	}
 
 	.gwt-PasswordTextBox-readonly {
-		color: #888;
+		color: var(--ggb-text-secondary);
 	}
 
 	.gwt-PopupPanel {
@@ -263,7 +263,7 @@
 
 	.gwt-DecoratedPopupPanel .popupMiddleCenter {
 		padding: 3px;
-		background: #f1f1f1;
+		background: var(--ggb-surface-2);
 	}
 
 	.gwt-DecoratedPopupPanel .popupTopLeftInner {
@@ -297,17 +297,17 @@
 	}
 
 	.gwt-RadioButton-disabled {
-		color: #888;
+		color: var(--ggb-text-secondary);
 	}
 
 	.gwt-StackPanel .gwt-StackPanelItem {
 		cursor: pointer;
 		font-size: 100%;
 		padding: 7px 5px;
-		border-bottom: 1px solid #DCDCDC;
-		border-top: 1px solid #DCDCDC;
+		border-bottom: 1px solid var(--ggb-border);
+		border-top: 1px solid var(--ggb-border);
 		margin-bottom: -1px;
-		background: #F8F8F8;
+		background: var(--ggb-toolbar-bg);
 		width: 100%;
 		box-sizing: border-box;
 		line-height: normal;
@@ -355,11 +355,11 @@
 	}
 
 	.gwt-StackPanel .gwt-StackPanelItem:hover {
-		background: #EFEFEF;
+		background: var(--ggb-surface-hover);
 	}
 
 	.gwt-StackPanel .gwt-StackPanelItem-selected {
-		background: #EFEFEF;
+		background: var(--ggb-surface-hover);
 	}
 
 	.gwt-StackPanel .gwt-StackPanelItem img {
@@ -371,17 +371,17 @@
 	}
 
 	.gwt-StackPanel .gwt-StackPanelContent {
-		background: #FFFFFF;
+		background: var(--ggb-surface);
 	}
 
 	.gwt-DecoratedStackPanel {
-		border-bottom: 1px solid #bbbbbb;
+		border-bottom: 1px solid var(--ggb-border-strong);
 	}
 
 	.gwt-DecoratedStackPanel .gwt-StackPanelContent {
-		border: 1px solid #bbbbbb;
+		border: 1px solid var(--ggb-border-strong);
 		border-bottom: 0;
-		background: white;
+		background: var(--ggb-surface);
 		padding: 2px 2px 10px 5px;
 	}
 
@@ -394,7 +394,7 @@
 	.gwt-SuggestBoxPopup {
 		border-radius: 2px;
 		padding: 5px;
-		background-color: rgba(255, 255, 255, 0.9);
+		background-color: var(--ggb-surface);
 		box-shadow: 0 0 2px 1px rgba(102, 102, 102, 0.3);
 	}
 
@@ -404,7 +404,7 @@
 	}
 
 	.gwt-SuggestBoxPopup .selectedItem {
-		color: #6666FF;
+		color: #6666ff;
 	}
 
 	.button:disabled, .ToggleButton.gwt-ToggleButton-up-disabled, .ToggleButton.gwt-ToggleButton-down-disabled,
@@ -449,7 +449,7 @@
 		font-size: 100%;
 		font-weight: normal;
 		text-align: center;
-		background: colors.$white;
+		background: var(--ggb-surface);
 		border-radius: 3px 3px 0 0;
 		border: 1px solid colors.$tool-border;
 		box-sizing: border-box;
@@ -465,9 +465,9 @@
 
 	.gwt-TabBar .gwt-TabBarItem-selected {
 		cursor: default;
-		background: white;
+		background: var(--ggb-surface);
 		color: colors.$teal-default;
-		border-bottom: 1px solid white;
+		border-bottom: 1px solid var(--ggb-surface);
 	}
 
 	.gwt-TabBar .gwt-TabBarItem-disabled {
@@ -481,7 +481,7 @@
 
 	.gwt-TabPanelBottom {
 		padding: 8px;
-		border: 1px solid #DCDCDC;
+		border: 1px solid var(--ggb-border);
 	}
 
 	.gwt-TabBar .gwt-TabBarFirst,
@@ -491,9 +491,9 @@
 
 	.gwt-SplitLayoutPanel-HDragger {
 		cursor: col-resize;
-		background: #F8F8F8;
-		border-left: 1px solid #DCDCDC;
-		border-right: 1px solid #DCDCDC;
+		background: var(--ggb-toolbar-bg);
+		border-left: 1px solid var(--ggb-border);
+		border-right: 1px solid var(--ggb-border);
 		box-sizing: border-box;
 	}
 
@@ -509,9 +509,9 @@
 
 	.gwt-SplitLayoutPanel-VDragger {
 		cursor: ns-resize;
-		background: #F8F8F8;
-		border-top: 1px solid #DCDCDC;
-		border-bottom: 1px solid #DCDCDC;
+		background: var(--ggb-toolbar-bg);
+		border-top: 1px solid var(--ggb-border);
+		border-bottom: 1px solid var(--ggb-border);
 		box-sizing: border-box;
 		box-shadow: 0 0 2px rgba(204, 204, 204, 0.5);
 	}
@@ -519,28 +519,28 @@
 	.highlightDraggers {
 		.gwt-SplitLayoutPanel-HDragger:active, .gwt-SplitLayoutPanel-Dragger-ACTIVE {
 			background: #6161FF;
-			border-left: 1px solid #C6C6C6;
-			border-right: 1px solid #C6C6C6;
+			border-left: 1px solid var(--ggb-neutral-400);
+			border-right: 1px solid var(--ggb-neutral-400);
 		}
 
 		.gwt-SplitLayoutPanel-HDragger.disabled:active {
-			background: #F8F8F8;
-			border-left: 1px solid #DCDCDC;
-			border-right: 1px solid #DCDCDC;
+			background: var(--ggb-toolbar-bg);
+			border-left: 1px solid var(--ggb-border);
+			border-right: 1px solid var(--ggb-border);
 		}
 
 		.gwt-SplitLayoutPanel-VDragger:active {
 			background: #6161FF;
-			border-top: 1px solid #C6C6C6;
-			border-bottom: 1px solid #C6C6C6;
+			border-top: 1px solid var(--ggb-neutral-400);
+			border-bottom: 1px solid var(--ggb-neutral-400);
 		}
 	}
 
 	/* Selector used for android chrome */
 
 	.gwt-SplitLayoutPanel-Dragger-ACTIVE {
-		border-top: 1px solid #C6C6C6;
-		border-bottom: 1px solid #C6C6C6;
+		border-top: 1px solid var(--ggb-neutral-400);
+		border-bottom: 1px solid var(--ggb-neutral-400);
 	}
 
 	/*************************************************************/
@@ -732,7 +732,7 @@
 	.TitleBarPanelContent {
 		height: 32px;
 		border-bottom-left-radius: 5px;
-		background-color: rgba(255, 255, 255, 1);
+		background-color: var(--ggb-surface);
 		box-shadow: 0 0 2px 1px rgba(102, 102, 102, 0.3);
 		padding: 5px 40px 5px 5px;
 		overflow: hidden;
@@ -742,7 +742,7 @@
 		height: 32px;
 		padding: 5px;
 		border-bottom-left-radius: 5px;
-		background-color: rgba(255, 255, 255, 0.9);
+		background-color: var(--ggb-surface);
 		box-shadow: 0 0 2px 1px rgba(102, 102, 102, 0.3);
 	}
 
@@ -750,7 +750,7 @@
 		border: none;
 		position: absolute;
 		right: 0;
-		background-color: white;
+		background-color: var(--ggb-surface);
 		padding-right: 5px;
 		padding-top: 4px;
 		padding-left: 5px;
@@ -780,7 +780,7 @@
 
 	.Separator {
 		height: 1px;
-		background-color: #DCDCDC;
+		background-color: var(--ggb-border);
 	}
 
 	.CloseButton {
@@ -805,14 +805,14 @@
 	.VerticalSeparator {
 		margin: 0 2px 0 5px;
 		width: 1px;
-		background-color: #DCDCDC;
+		background-color: var(--ggb-border);
 	}
 
 	.ToggleButton, .IconButton {
 		text-align: center;
 		border-radius: 5px;
 		border: neutral(500) solid 1px;
-		background-color: #FFFFFF;
+		background-color: var(--ggb-surface);
 		padding: 3px;
 		width: 24px;
 		height: 24px;
@@ -863,7 +863,7 @@
 
 	.gwt-Label.border {
 		border-radius: 5px;
-		border: #DCDCDC solid 1px;
+		border: var(--ggb-border) solid 1px;
 		height: 24px;
 		width: 24px;
 	}
@@ -890,8 +890,8 @@
 	#####################################################################################*/
 
 	.AlgebraInput {
-		background-color: #F8F8F8;
-		border-top: 1px solid #DCDCDC;
+		background-color: var(--ggb-toolbar-bg);
+		border-top: 1px solid var(--ggb-border);
 		display: table;
 		box-shadow: 0 0 2px rgba(204, 204, 204, 0.5);
 		box-sizing: border-box;
@@ -944,7 +944,7 @@
 		font-family: geogebra-sans-serif, Arial Unicode MS, Arial, sans-serif;
 		border-radius: 10px;
 		padding: 5px 10px;
-		background-color: rgba(255, 255, 255, 0.9);
+		background-color: var(--ggb-surface);
 		box-shadow: 0 0 2px 1px rgba(102, 102, 102, 0.3);
 		z-index: z-index.$z-tooltip-classic;
 	}
@@ -1078,7 +1078,7 @@
 	}
 
 	.CAS-table > tbody > tr > td {
-		border-bottom: 1px solid #DCDCDC;
+		border-bottom: 1px solid var(--ggb-border);
 	}
 
 	.CAS-table .AutoCompleteTextFieldW {
@@ -1096,12 +1096,12 @@
 	.cas_header {
 		width: 1px;
 		height: 2.5em;
-		background-color: #F8F8F8;
+		background-color: var(--ggb-toolbar-bg);
 	}
 
 	.cas_header.selected {
-		background-color: #CCCCFF;
-		color: #333333;
+		background-color: var(--ggb-selection-bg);
+		color: var(--ggb-text-primary);
 	}
 
 	.cas_header table td {
@@ -1116,7 +1116,7 @@
 	}
 
 	.CAS_table_first_row_selected {
-		background-color: white;
+		background-color: var(--ggb-surface);
 		position: relative;
 		z-index: z-index.$z-cas-table-first-row-selected;
 	}
@@ -1137,11 +1137,11 @@
 
 	.consProtNav {
 		position: absolute;
-		background-color: #F8F8F8;
+		background-color: var(--ggb-toolbar-bg);
 		width: 100%;
 		bottom: 0;
 		box-shadow: 0 0 2px rgba(204, 204, 204, 0.3);
-		border-top: 1px solid #EDEDED;
+		border-top: 1px solid var(--ggb-surface-hover);
 		cursor: default;
 		display: table;
 		box-sizing: border-box;
@@ -1161,7 +1161,7 @@
 	/* no border-color for touch */
 
 	&.Tablet .consProtNav button.gwt-Button:hover {
-		border: 1px solid #CDCDCD;
+		border: 1px solid var(--ggb-neutral-400);
 	}
 
 	.navbar_leftPanel {
@@ -1208,7 +1208,7 @@
 
 	.consProtNav .navbar_btOpenWindow.consProtIsOpen,
 	&.Tablet .consProtNav button.navbar_btOpenWindow.consProtIsOpen {
-		border-color: #6666FF;
+		border-color: #6666ff;
 	}
 
 	.ggbSpinner {
@@ -1229,7 +1229,7 @@
 	}
 
 	.cpTable .isDragging {
-		background: #CCCCFF;
+		background: var(--ggb-selection-bg);
 		cursor: move;
 	}
 
@@ -1245,24 +1245,24 @@
 		width: 100%;
 		height: 90%;
 		cursor: default;
-		background-color: #FFFFFF;
+		background-color: var(--ggb-surface);
 	}
 
 	.cpTable thead th {
 		text-shadow: none;
-		color: #666666;
-		border-bottom: 2px solid #666666;
+		color: var(--ggb-text-secondary);
+		border-bottom: 2px solid var(--ggb-text-secondary);
 		text-align: center;
-		background-color: #f8f8f8;
-		border-right: 1px solid #DDDDDD;
-		border-bottom: 1px solid #DDDDDD;
+		background-color: var(--ggb-toolbar-bg);
+		border-right: 1px solid var(--ggb-border);
+		border-bottom: 1px solid var(--ggb-border);
 		padding-left: 2px;
 		padding-right: 2px;
 		font-weight: normal;
 	}
 
 	.cpScrollPanel tbody tr:hover {
-		background: #CCCCFF;
+		background: var(--ggb-selection-bg);
 		cursor: move;
 	}
 
@@ -1273,14 +1273,14 @@
 
 	.cpTable td {
 		border: none;
-		border-bottom: 1px solid #DDDDDD;
-		border-right: 1px solid #DDDDDD;
+		border-bottom: 1px solid var(--ggb-border);
+		border-right: 1px solid var(--ggb-border);
 		padding-left: 2px;
 		padding-right: 2px;
 	}
 
 	.cpScrollPanel tbody tr td:FIRST-CHILD {
-		background-color: #f8f8f8;
+		background-color: var(--ggb-toolbar-bg);
 		text-align: center;
 	}
 
@@ -1328,7 +1328,7 @@
 	}
 
 	.cpHeaderHolderPanel {
-		background-color: #F8F8F8;
+		background-color: var(--ggb-toolbar-bg);
 		overflow: hidden !important;
 	}
 
@@ -1344,8 +1344,8 @@
 	#####################################################################################*/
 
 	.textEditor {
-		border: 1px solid #DCDCDC;
-		background-color: #FFFFFF;
+		border: 1px solid var(--ggb-border);
+		background-color: var(--ggb-surface);
 		width: 380px;
 		height: 100px;
 		overflow: auto;
@@ -1372,7 +1372,7 @@
 	}
 
 	.inputHelp-leaf:hover {
-		background: #CCCCFF;
+		background: var(--ggb-selection-bg);
 	}
 
 	.inputHelp-detailPanelTitle {
@@ -1451,7 +1451,7 @@
 	/* first td of heading table should have width: 0% */
 
 	.elemHeading {
-		border-bottom: 1px solid #EDEDED;
+		border-bottom: 1px solid var(--ggb-surface-hover);
 		position: relative;
 	}
 
@@ -1528,7 +1528,7 @@
 	.CustomColorPreview canvas, .colorChooserPreview canvas {
 		padding: 3px;
 		border-radius: 5px;
-		border: 1px solid #DCDCDC;
+		border: 1px solid var(--ggb-border);
 	}
 
 	.colorComponent {
@@ -1559,9 +1559,9 @@
 		position: relative;
 		left: 227px;
 		top: 1px;
-		border: 2px solid #555555;
+		border: 2px solid var(--ggb-neutral-600);
 		cursor: pointer;
-		background-color: #ffffff;
+		background-color: var(--ggb-surface);
 		width: 14px;
 		height: 14px;
 		text-align: center;
@@ -1572,7 +1572,7 @@
 	}
 
 	button.CustomColorButton:active {
-		border: 2px inset #555555 !important;
+		border: 2px inset var(--ggb-neutral-600) !important;
 	}
 
 	.scriptArea {
@@ -1610,7 +1610,7 @@
 	}
 
 	.ProbCalcPanel .ProbabilityTableW td {
-		border: 1px solid #DCDCDC;
+		border: 1px solid var(--ggb-border);
 		padding: 2px;
 	}
 
@@ -1620,7 +1620,7 @@
 
 	.ProbCalcPanel .ProbabilityTableW tr:hover,
 	.ProbCalcPanel .ProbabilityTableW tr.selected {
-		background: #CCCCFF;
+		background: var(--ggb-selection-bg);
 	}
 
 	.plotPanelOptions {
@@ -1767,7 +1767,7 @@
 	}
 
 	.StatisticsCalculatorW .chirow .inputcell {
-		border: 1px solid #DCDCDC;
+		border: 1px solid var(--ggb-border);
 	}
 
 	.StatisticsCalculatorW .chirow .ChiSquarePanelW > * {
@@ -1780,12 +1780,12 @@
 	}
 
 	.StatisticsCalculatorW .chirow .headercell input {
-		background: #CCCCFF;
-		border: 1px solid #6666FF;
+		background: var(--ggb-selection-bg);
+		border: 1px solid #6666ff;
 	}
 
 	.StatisticsCalculatorW .chirow .headercell input:focus {
-		background: white;
+		background: var(--ggb-surface);
 	}
 
 	.StatisticsCalculatorW .resultPane {
@@ -1800,8 +1800,8 @@
 	.StatisticsCalculatorW .gwt-Label.lblHeading {
 		margin-top: 20px;
 		padding-bottom: 5px;
-		color: #6666FF;
-		border-bottom: 1px solid #CCCCFF;
+		color: #6666ff;
+		border-bottom: 1px solid var(--ggb-selection-bg);
 	}
 
 	/*=========== Probability Calculator End =============*/
@@ -1811,10 +1811,10 @@
 	###################################################################################################################*/
 
 	.headerbar {
-		background-color: #F8F8F8;
-		border-bottom: 1px solid #EDEDED;
+		background-color: var(--ggb-toolbar-bg);
+		border-bottom: 1px solid var(--ggb-surface-hover);
 		box-shadow: 0 0 2px rgba(204, 204, 204, 0.5);
-		color: #666666;
+		color: var(--ggb-text-secondary);
 		height: 61px;
 		box-sizing: border-box;
 		position: relative;
@@ -1840,7 +1840,7 @@
 
 	.locationTitle {
 		font-size: 150%;
-		color: #6666FF;
+		color: #6666ff;
 		float: left;
 		padding-top: 22px;
 	}
@@ -1862,7 +1862,7 @@
 	}
 
 	.selectedButton {
-		border: 2px #6666FF solid;
+		border: 2px #6666ff solid;
 		border-radius: 5px;
 	}
 
@@ -1891,7 +1891,7 @@
 	#####################################################################################*/
 
 	.functionInspectorMainPanel {
-		background-color: #f8f8f8;
+		background-color: var(--ggb-toolbar-bg);
 	}
 
 	.functionInspectorMainPanel .gwt-TabPanelBottom {
@@ -1932,12 +1932,12 @@
 	}
 
 	.inspectorTable tr {
-		background-color: white;
+		background-color: var(--ggb-surface);
 	}
 
 	.inspectorTable tr.selected,
 	.inspectorTable tr:hover {
-		background-color: #CCCCFF;
+		background-color: var(--ggb-selection-bg);
 	}
 
 	.inspectorTable td {
@@ -1948,8 +1948,8 @@
 	}
 
 	.inspectorTableHeader, .inspectorTableHeader:hover {
-		background-color: #CCCCCC;
-		color: #666666;
+		background-color: var(--ggb-neutral-500);
+		color: var(--ggb-text-secondary);
 		font-weight: bold;
 	}
 
@@ -2013,8 +2013,8 @@
 	}
 
 	.frequencyTable table .headercell {
-		background-color: #acacac;
-		color: #545454;
+		background-color: var(--ggb-neutral-500);
+		color: var(--ggb-neutral-600);
 		font-weight: bold;
 	}
 
@@ -2084,8 +2084,8 @@
 	.daData table tr td:first-child,
 	.daStatistics table tr td:first-child {
 		width: 40px;
-		background-color: #acacac;
-		color: #545454;
+		background-color: var(--ggb-neutral-500);
+		color: var(--ggb-neutral-600);
 		font-weight: bold;
 	}
 
@@ -2096,8 +2096,8 @@
 	.daMultiVarStatistics table tr:first-child,
 	.daMultiVarStatistics table tr td:first-child {
 		width: 150px;
-		background-color: #acacac;
-		color: #545454;
+		background-color: var(--ggb-neutral-500);
+		color: var(--ggb-neutral-600);
 		font-weight: bold;
 	}
 
@@ -2107,13 +2107,13 @@
 	}
 
 	.daTwoVarInference table tr td:first-child .gwt-ListBox {
-		background: #acacac;
+		background: var(--ggb-neutral-500);
 	}
 
 	.daRegressionData table tr td:first-child {
 		width: 60px;
-		background-color: #acacac;
-		color: #545454;
+		background-color: var(--ggb-neutral-500);
+		color: var(--ggb-neutral-600);
 		font-weight: bold;
 	}
 
@@ -2245,7 +2245,7 @@
 	}
 
 	.customizableToolbarItem:hover {
-		background-color: #CCCCFF;
+		background-color: var(--ggb-selection-bg);
 	}
 
 	.insertAfterBranch > *,
@@ -2258,8 +2258,8 @@
 	.customizeToolbarButtonPanel {
 		text-align: right;
 		padding: 10px;
-		background-color: #F8F8F8;
-		border-top: 1px solid #EDEDED;
+		background-color: var(--ggb-toolbar-bg);
+		border-top: 1px solid var(--ggb-surface-hover);
 		box-shadow: 0 0 2px rgba(204, 204, 204, 0.5);
 	}
 	/*

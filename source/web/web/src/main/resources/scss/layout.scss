@@ -32,7 +32,7 @@
 		padding-right: 8px !important;
 		vertical-align: middle;
 		border-radius: 2px;
-		background: #616161;
+		background: var(--ggb-text-secondary);
 		color: white;
 		opacity: 0.9;
 		z-index: z-index.$z-snackbar;
@@ -49,7 +49,7 @@
 
 	.matDragger {
 		.splitPaneDragger {
-			background-color: colors.$white;
+			background-color: var(--ggb-surface);
 		}
 
 		.gwt-SplitLayoutPanel-HDragger {
@@ -66,7 +66,7 @@
 		.splitPaneDragger:after {
 			content: "";
 			position: absolute;
-			background-color: #dadbdf;
+			background-color: var(--ggb-border);
 			border-radius: 2px;
 		}
 
@@ -199,8 +199,8 @@
 
 	.advanced-ListPopupPanel {
 		z-index: z-index.$z-dialog;
-		background: colors.$white;
-		border: 1px solid #dcdcdc;
+		background: var(--ggb-surface);
+		border: 1px solid var(--ggb-border);
 		cursor: pointer;
 		border-radius: 2px;
 		padding: 0px;
@@ -208,7 +208,7 @@
 
 		.item:hover {
 			color: colors.$teal-default;
-			background: colors.$white;
+			background: var(--ggb-surface);
 		}
 
 		.gwt-Label {

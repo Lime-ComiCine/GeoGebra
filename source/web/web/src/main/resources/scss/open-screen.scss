@@ -27,7 +27,7 @@
 		width: 48px;
 		height: 48px;
 		position: absolute;
-		background: white;
+		background: var(--ggb-surface);
 		border-radius: 50%;
 
 		&:hover {
@@ -40,7 +40,7 @@
 	}
 
 	.openFileView {
-		background-color: white;
+		background-color: var(--ggb-surface);
 	
 		.fileViewContentPanel {
 			position: absolute;
@@ -325,7 +325,7 @@
 					}
 				}
 				.FABwhite {
-					background-color: colors.$white;
+					background-color: var(--ggb-surface);
 					&:hover {
 						background-color: colors.$mow_white_hover;
 					}

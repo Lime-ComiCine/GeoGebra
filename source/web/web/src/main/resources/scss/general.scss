@@ -9,7 +9,7 @@
 @use 'colorMap' as *;
 
 .GeoGebraFrame {
-	background-color: colors.$white;
+	background-color: var(--ggb-surface);
 	&.transparent {
 		background-color: transparent;
 	}
@@ -45,7 +45,7 @@
 	}
 
 	.SpreadsheetEditorCell input[type="text"]:disabled {
-		background-color: #FFFFFF;
+		background-color: var(--ggb-surface);
 		opacity: 1;
 	}
 
@@ -54,7 +54,7 @@
 	}
 
 	.disabledTextfieldEditing input[type="text"] {
-		background-color: #FFFFFF;
+		background-color: var(--ggb-surface);
 	}
 
 	.gwt-MenuBar {

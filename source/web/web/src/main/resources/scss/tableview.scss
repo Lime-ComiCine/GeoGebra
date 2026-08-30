@@ -41,7 +41,7 @@ $deleteAddTransition: cubic-bezier(0.4, 0.0, 0.2, 1);
 	}
 
 	.tableEditor {
-		background-color: colors.$white;
+		background-color: var(--ggb-surface);
 		overflow: hidden;
 		text-align: right;
 		padding-left: 16px;
@@ -153,8 +153,8 @@ $deleteAddTransition: cubic-bezier(0.4, 0.0, 0.2, 1);
 				right: 0;
 				width: 100%;
 				pointer-events: none;
-				background: linear-gradient(to left, #fff 70px, colors.$transparent-white 120px, colors.$transparent-white),
-					linear-gradient(to top, #fff 20px, colors.$transparent-white 52px, colors.$transparent-white);
+				background: linear-gradient(to left, var(--ggb-surface) 70px, colors.$transparent-white 120px, colors.$transparent-white),
+					linear-gradient(to top, var(--ggb-surface) 20px, colors.$transparent-white 52px, colors.$transparent-white);
 		}
 
 		.fullWidth {
@@ -409,7 +409,7 @@ $deleteAddTransition: cubic-bezier(0.4, 0.0, 0.2, 1);
 				width: 100%;
 				pointer-events: none;
 				background: none,
-					linear-gradient(to top, #fff 20px, colors.$transparent-white 52px, colors.$transparent-white);
+					linear-gradient(to top, var(--ggb-surface) 20px, colors.$transparent-white 52px, colors.$transparent-white);
 		}
 	}
 

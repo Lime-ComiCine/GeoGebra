@@ -9,7 +9,7 @@
 		border-radius: 2px;
 		padding: 8px 16px;
 		font-size: 80%;
-		background-color: white;
+		background-color: var(--ggb-surface);
 		box-shadow: 0 0 2px 1px colors.$popup-shadow;
 
 		.item {
@@ -29,7 +29,7 @@
 		border-radius: 2px;
 		padding: 8px;
 		font-size: 80%;
-		background-color: white;
+		background-color: var(--ggb-surface);
 		box-shadow: 0 0 2px 1px colors.$popup-shadow;
 
 		.inputHelp-leaf {
@@ -50,7 +50,7 @@
 
 	// preview point popup
 	.previewPointsPopup {
-		background: white;
+		background: var(--ggb-surface);
 		border-radius: 2px;
 		padding-left: 8px;
 		padding-right: 8px;
@@ -181,7 +181,7 @@
 		z-index: z-index.$z-dialog-over-keyboard;
 		border-radius: 12px;
 		padding: 8px;
-		background-color: white;
+		background-color: var(--ggb-surface);
 		box-shadow: 0px 2px 24px -1px rgba(133, 132, 138, 0.14), 0px 2px 8px 0px rgba(133, 132, 138, 0.04);
 		overflow-y: auto;
 

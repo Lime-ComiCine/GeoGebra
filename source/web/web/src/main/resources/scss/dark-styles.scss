@@ -1,0 +1,233 @@
+@use 'colors';
+@use 'z-index';
+
+@mixin ggb-dark-theme {
+	:root[data-theme="dark"] {
+		@content;
+	}
+
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme="light"]) {
+			@content;
+		}
+	}
+}
+
+@include ggb-dark-theme {
+	body {
+		background-color: var(--ggb-surface);
+		color: var(--ggb-text-primary);
+		color-scheme: dark;
+	}
+
+	.GeoGebraFrame {
+		background-color: var(--ggb-surface);
+		color: var(--ggb-text-primary);
+
+		label,
+		span,
+		td,
+		th,
+		.gwt-Label {
+			color: var(--ggb-text-primary);
+		}
+
+		input,
+		input[type="text"],
+		input[type="number"],
+		input[type="search"],
+		input[type="email"],
+		input[type="url"],
+		input[type="password"],
+		textarea,
+		textarea.gwt-TextArea,
+		select,
+		.gwt-TextBox,
+		.gwt-TextArea {
+			background-color: var(--ggb-input-background);
+			color: var(--ggb-text-primary);
+			caret-color: var(--ggb-text-primary);
+		}
+
+		input::placeholder,
+		textarea::placeholder {
+			color: var(--ggb-text-disabled);
+		}
+
+		hr {
+			border-bottom-color: var(--ggb-border);
+		}
+
+		::-webkit-scrollbar-thumb {
+			background-color: var(--ggb-neutral-500);
+		}
+	}
+
+	.GeoGebraHeader {
+		background-color: var(--ggb-surface);
+		border-bottom-color: var(--ggb-border);
+		box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.32), 0 1px 5px 0 rgba(0, 0, 0, 0.28),
+			0 3px 1px -2px rgba(0, 0, 0, 0.42);
+
+		.appName,
+		ul a {
+			color: var(--ggb-text-primary);
+		}
+	}
+
+	.GeoGebraHeader a,
+	.GeoGebraHeader .links {
+		color: var(--ggb-text-primary);
+	}
+
+	.GeoGebraFrame .gwt-DialogBox,
+	.GeoGebraFrame .gwt-SuggestBoxPopup,
+	.GeoGebraFrame .gwt-PopupPanel,
+	.GeoGebraFrame .GeoGebraPopup,
+	.GeoGebraFrame .matPopupPanel,
+	.GeoGebraFrame .quickStyleBarPopup,
+	.GeoGebraFrame .appPickerPopup,
+	.GeoGebraFrame .profilePopup,
+	.GeoGebraFrame .autoCompletePopup {
+		background-color: var(--ggb-surface-2);
+		color: var(--ggb-text-primary);
+	}
+
+	.GeoGebraFrame .floatingMenuView,
+	.GeoGebraFrame .headeredMenuView,
+	.GeoGebraFrame .floatingSideSheet,
+	.GeoGebraFrame .menuBarClassic,
+	.GeoGebraFrame .menuPanelContainer,
+	.GeoGebraFrame .subMenu,
+	.GeoGebraFrame .toolbar,
+	.GeoGebraFrame .toolbarPanel,
+	.GeoGebraFrame .toolsPanel {
+		background-color: var(--ggb-surface);
+		color: var(--ggb-text-primary);
+	}
+
+	.GeoGebraFrame .toolbar .header,
+	.GeoGebraFrame .headerDivider {
+		background-color: var(--ggb-surface);
+		border-bottom-color: var(--ggb-border);
+	}
+
+	.GeoGebraFrame .toolPanelHeading,
+	.GeoGebraFrame .componentTab {
+		border-bottom-color: var(--ggb-border);
+	}
+
+	.GeoGebraFrame .dialogComponent,
+	.GeoGebraFrame .MaterialDialogBox {
+		background-color: var(--ggb-surface-2);
+		color: var(--ggb-text-primary);
+	}
+
+	.GeoGebraFrame .gwt-TabBar .gwt-TabBarItem-selected,
+	.GeoGebraFrame .gwt-TabBar .gwt-TabBarItem {
+		border-bottom-color: var(--ggb-border);
+	}
+
+	.GeoGebraFrame .gwt-MenuItem:hover,
+	.GeoGebraFrame .gwt-MenuItem:active,
+	.GeoGebraFrame .gwt-MenuItem-selected,
+	.GeoGebraFrame .listMenuItem:hover,
+	.GeoGebraFrame .listMenuItem.selectedItem {
+		background-color: var(--ggb-neutral-200);
+	}
+
+	.GeoGebraFrame .snackbar,
+	.GeoGebraFrame .MaterialSnackbar,
+	.GeoGebraFrame .snackbarContent,
+	.GeoGebraFrame .snackbarComponent,
+	.GeoGebraFrame .dataImporter,
+	.GeoGebraFrame .toast,
+	.GeoGebraFrame .toast.neutral-700 {
+		background-color: var(--ggb-surface-dark);
+		color: var(--ggb-neutral-900);
+	}
+
+	.GeoGebraFrame .progressBar.dark .track {
+		background-color: var(--ggb-surface-dark);
+	}
+
+	.GeoGebraFrame .neutral-0 {
+		background-color: var(--ggb-surface);
+	}
+
+	.GeoGebraFrame .EuclidianPanel canvas {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.GeoGebraFrame .spreadsheetWidget,
+	.GeoGebraFrame .SpreadsheetWrapView canvas,
+	.GeoGebraFrame .spreadsheetPanel canvas {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.GeoGebraFrame .menuImg,
+	.GeoGebraFrame .toolButton img,
+	.GeoGebraFrame .KeyBoardButton img,
+	.GeoGebraFrame .toolbar_icon,
+	.GeoGebraFrame .flatButton img,
+	.GeoGebraFrame .iconButton img,
+	.GeoGebraFrame .IconButton img,
+	.GeoGebraFrame .menuBtn img,
+	.GeoGebraFrame .tabButton img,
+	.GeoGebraFrame .button img,
+	.GeoGebraFrame .imgHolder img,
+	.GeoGebraFrame .spreadsheetStyleBar img,
+	.GeoGebraFrame .gwt-Image.headerLogo {
+		filter: invert(1) hue-rotate(180deg);
+	}
+
+	.GeoGebraFrame .scrollableTextBox canvas,
+	.GeoGebraFrame .mathTextField canvas,
+	.GeoGebraFrame .avItem canvas,
+	.GeoGebraFrame .avInputItem canvas,
+	.GeoGebraFrame .avOutput canvas,
+	.GeoGebraFrame .avValue canvas {
+		filter: invert(1) hue-rotate(180deg);
+		mix-blend-mode: lighten;
+	}
+
+	.GeoGebraFrame .customScrollbar > div {
+		color: var(--ggb-text-primary);
+	}
+
+	.GeoGebraFrame .tabButton.selected:hover {
+		background-color: var(--ggb-selection-bg);
+	}
+
+	.GeoGebraFrame .spreadsheetDot {
+		border-top-color: var(--ggb-surface);
+		border-left-color: var(--ggb-surface);
+	}
+
+	.GeoGebraFrame .tvTable {
+		background-color: var(--ggb-surface);
+		color: var(--ggb-text-primary);
+
+		td,
+		th {
+			border-color: var(--ggb-border);
+			background-color: var(--ggb-surface);
+		}
+
+		thead th {
+			background-color: var(--ggb-surface-2);
+		}
+
+		.highlighted {
+			background-color: var(--ggb-selection-bg);
+		}
+
+		.content {
+			color: var(--ggb-text-primary);
+		}
+
+		.notEditable .content {
+			color: var(--ggb-text-secondary);
+		}
+	}
+}

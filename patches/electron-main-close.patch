@@ -1,0 +1,31 @@
+--- a/main.js
++++ b/main.js
+@@ -215,26 +215,8 @@
+         win = null
+     })
+     win.unsaved = null;
+-    win.on('close', async (e) => {
+-        if (!win.unsaved || !win.unsaved[0]) {
+-            config.set('winBounds', win.getBounds());
+-            return;
+-        }
+-        e.preventDefault();
+-        const {dialog} = require('electron');
+-        const dialogOptions = {
+-            message: win.unsaved[0],
+-            buttons: win.unsaved.slice(1),
+-            title: 'GeoGebra'
+-        };
+-        const option = (await dialog.showMessageBox(win, dialogOptions)).response;
+-        if (option == 0) {
+-            win.loadURL("javascript:ggbApplet.checkSaved()");
+-        }
+-        if (option == 1) {
+-            win.unsaved = false;
+-            setTimeout(() => {win.close()}, 100);
+-        }
++    win.on('close', (e) => {
++        config.set('winBounds', win.getBounds());
+    });
+
+}

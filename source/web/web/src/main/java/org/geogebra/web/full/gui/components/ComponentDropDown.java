@@ -132,19 +132,13 @@ public final class ComponentDropDown extends FlowPanel implements SetLabels,
 		property.setVisibilityUpdateDelegate(this);
 	}
 
-	@SuppressWarnings("PMD.LambdaCanBeMethodReference")
-	private void addKeyHandlers() {
-		addActionKeyHandler("keydown",
-				() -> controller.toggleAsDropDown(fullWidth, getElement(), false));
-		// Only move focus into the popup once this key's own press and release cycle has finished
-		addActionKeyHandler("keyup", () -> controller.focusOpenedPopup());
-	}
-
-	private void addActionKeyHandler(String eventType, Runnable action) {
-		Dom.addEventListener(this.getElement(), eventType, event -> {
+	private void addKeyDownHandler() {
+		Dom.addEventListener(this.getElement(), "keydown", event -> {
 			KeyboardEvent e = (KeyboardEvent) event;
-			if (!isDisabled && !e.repeat && ("Enter".equals(e.code) || "Space".equals(e.code))) {
-				action.run();
+			if ("Enter".equals(e.code) || "Space".equals(e.code)) {
+				if (!isDisabled) {
+					controller.toggleAsDropDown(fullWidth, getElement());
+				}
 			}
 		});
 	}
@@ -170,7 +164,7 @@ public final class ComponentDropDown extends FlowPanel implements SetLabels,
 		setAccessibilityProperties();
 
 		addClickHandler();
-		addKeyHandlers();
+		addKeyDownHandler();
 
 		FlowPanel optionHolder = new FlowPanel();
 		optionHolder.addStyleName("optionLabelHolder");

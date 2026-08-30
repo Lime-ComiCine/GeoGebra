@@ -30,8 +30,9 @@ public class MebisDrawerMenuFactory extends DefaultDrawerMenuFactory {
 
 	/**
 	 * Create a new DrawerMenuFactory.
-	 * @param platform platform
-	 * @param version version
+	 *
+	 * @param platform       platform
+	 * @param version        version
 	 * @param logInOperation if loginOperation is not null, it creates menu options that require
 	 *                       login based on the {@link LogInOperation#isLoggedIn()} method.
 	 */
@@ -49,39 +50,39 @@ public class MebisDrawerMenuFactory extends DefaultDrawerMenuFactory {
 	}
 
 	private MenuItemGroup createMainMenuItemGroup() {
-		return new MenuItemGroupImpl(removeNulls(clearConstruction(), showDownloadAs()));
-	}
+		MenuItem myFiles = isOffline() ? null : myFiles();
+		MenuItem share = (getLogInOperation() != null && getLogInOperation().canUserShare())
+				? share() : null;
 
-	@Override
-	protected MenuItem showDownloadAs() {
-		ActionableItem downloadPng = new ActionableItemImpl(null,
-				"Download.PNGImage", Action.EXPORT_IMAGE);
-		ActionableItem svg = new ActionableItemImpl(null, "Download.SVGImage",
-				Action.DOWNLOAD_SVG);
-		ActionableItem pdf = new ActionableItemImpl(null,
-				"Download.PDFDocument", Action.DOWNLOAD_PDF);
-		return new SubmenuItemImpl(Icon.DOWNLOAD, "Exportieren als", null, downloadPng, svg, pdf);
+		return new MenuItemGroupImpl(removeNulls(newFile(), myFiles, openOfflineFile(),
+				save(), share, exportImage(), showDownloadAs(), previewPrint()));
 	}
 
 	private MenuItemGroup createSecondaryMenuItemGroup() {
-		return new MenuItemGroupImpl(showAboutBoard(), showHelpAndFeedback(), showTemplates(),
-				showLicence());
+		return new MenuItemGroupImpl(showSettings(), showLicence());
 	}
 
-	private ActionableItem showAboutBoard() {
-		return new ActionableItemImpl(Icon.ABOUT_BOARD, "\u00DCber Board", Action.ABOUT_BOARD);
+	private MenuItem newFile() {
+		return new ActionableItemImpl(Icon.CLEAR, "New.Mebis", Action.CLEAR_CONSTRUCTION);
 	}
 
-	@Override
-	protected ActionableItem showHelpAndFeedback() {
-		return new ActionableItemImpl(Icon.HELP, "Hilfe und Tutorials", Action.SHOW_TUTORIALS);
+	private MenuItem myFiles() {
+		return new ActionableItemImpl(Icon.SEARCH, "Open.Mebis", Action.SHOW_SEARCH_VIEW);
 	}
 
-	private ActionableItem showTemplates() {
-		return new ActionableItemImpl(Icon.TEMPLATES, "Vorlagen", Action.TEMPLATES);
+	private MenuItem save() {
+		String label = isOffline() ? "SaveAs" : "Save";
+		Action action = isOffline() ? Action.DOWNLOAD_GGS : Action.SAVE_FILE;
+		return new ActionableItemImpl(Icon.SAVE, label, action);
+	}
+
+	private MenuItem openOfflineFile() {
+		String label = isOffline() ? "mow.openFile" : "mow.offlineMyFiles";
+		return enableFileFeatures()
+				? new ActionableItemImpl(Icon.FOLDER, label, Action.OPEN_OFFLINE_FILE) : null;
 	}
 
 	private ActionableItem showLicence() {
-		return new ActionableItemImpl(Icon.INFO, "Impressum", Action.SHOW_LICENSE);
+		return new ActionableItemImpl(Icon.INFO, "AboutLicense", Action.SHOW_LICENSE);
 	}
 }
