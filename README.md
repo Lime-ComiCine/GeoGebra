@@ -7,6 +7,22 @@ It is available on a private GitLab instance and mirrored to GitHub.
 Please read https://www.geogebra.org/license about GeoGebra's
 licensing.
 
+## Custom macOS build
+
+This adaptation of GeoGebra includes:
+
+- A dark interface with revised colors and styling across the application.
+- A custom GeoGebra icon and scripts for compiling the macOS icon assets.
+- Changes to menus, dialogs, headers, and other interface components.
+- A macOS packaging script that combines the local web build with the official
+  Electron application and adjusts its native menu behavior.
+
+Compile the web resources with `./gradlew -p source/web :web:gwtCompile`, then
+run `./build-macos-app.sh`. The script uses the installed GeoGebra Calculator
+Suite as its template, replaces the app in `/Applications`, and saves a copy
+under `build/GeoGebra.app`. Set `GEOGEBRA_OFFICIAL_APP` to use a different
+template path. Building the icon requires Xcode and Icon Composer.
+
 ## Running the web version
 To start the web version from command line, run
 
