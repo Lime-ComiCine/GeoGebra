@@ -6,8 +6,15 @@ OFFICIAL_APP="${GEOGEBRA_OFFICIAL_APP:-/Applications/GeoGebra Calculator Suite.a
 WAR_DIR="$ROOT_DIR/source/web/web/war"
 ICON_DIR="$ROOT_DIR/GeoGebra.icon/dist"
 BUILD_DIR="$ROOT_DIR/build"
-APP="$BUILD_DIR/GeoGebra.app"
 INSTALL_APP="/Applications/GeoGebra Calculator Suite.app"
+
+# The project lives under ~/Documents, which macOS treats as a synced folder.
+# It continuously re-applies com.apple.FinderInfo to every .app bundle, which
+# makes `codesign --deep` fail with "resource fork / Finder information".
+# Stage the build in a temp dir outside that volume so signing stays clean.
+STAGE_DIR="$(mktemp -d -t ggb-stage)"
+trap 'rm -rf "$STAGE_DIR"' EXIT
+APP="$STAGE_DIR/GeoGebra.app"
 
 if [[ ! -d "$OFFICIAL_APP" ]]; then
 	echo "error: Official app template not found: $OFFICIAL_APP" >&2
@@ -57,21 +64,14 @@ if ! grep -q '<script src="platform.js"></script>' \
 	exit 1
 fi
 
-echo "Applying the local close/quit patch to main.js..."
-# If the app template used is already this local build (because it was installed
-# to /Applications), main.js is already patched and patch would fail. Only apply
-# it when the official dialog handler is still present.
-if grep -q "dialog.showMessageBox(win, dialogOptions)" \
-	"$APP/Contents/Resources/app/main.js"; then
-	(
-		cd "$APP/Contents/Resources/app"
-		patch -p1 -N < "$ROOT_DIR/patches/electron-main-close.patch"
-	)
-fi
-if grep -q 'dialog.showMessageBox(win, dialogOptions)' \
-	"$APP/Contents/Resources/app/main.js"; then
-	echo "error: close dialog was not removed from main.js" >&2
-	exit 1
+echo "Keeping the system close/quit behavior in main.js..."
+# On macOS `win.removeMenu()` strips the native menu bar that owns the
+# Command+Q / Command+W key equivalents, which kills those shortcuts (while
+# the red close button, a title-bar control, keeps working). Rebuild the
+# installed main.js every time so the menu always uses the native roles.
+if [[ -f "$ROOT_DIR/patches/normalize_menu.pl" ]]; then
+	perl "$ROOT_DIR/patches/normalize_menu.pl" \
+		"$APP/Contents/Resources/app/main.js"
 fi
 
 echo "Installing compiled GeoGebra icons..."
@@ -100,15 +100,22 @@ fi
 
 echo "Ad-hoc signing the app..."
 rm -rf "$APP/Contents/_CodeSignature"
-# The official Electron template carries FinderInfo metadata that makes
-# ad-hoc signatures fail strict verification. Remove it before signing.
-xattr -r -d com.apple.FinderInfo "$APP" 2>/dev/null || true
-xattr -cr "$APP"
+# The official Electron template carries FinderInfo / resource-fork /
+# provenance metadata on the nested helper bundles that makes ad-hoc
+# signatures fail strict verification. APFS re-adds some of it, so strip it
+# before signing, retry once on failure, and strip it again afterwards.
+cleanup_xattrs() {
+	xattr -cr "$APP" 2>/dev/null || true
+	xattr -r -d com.apple.FinderInfo "$APP" 2>/dev/null || true
+	xattr -r -d com.apple.ResourceFork "$APP" 2>/dev/null || true
+}
 find "$APP" -name '.DS_Store' -delete
-codesign --force --deep --sign - "$APP"
-# macOS/APFS can restore FinderInfo metadata after deep signing; remove it
-# again so the resulting bundle passes `codesign --verify --deep --strict`.
-xattr -r -d com.apple.FinderInfo "$APP" 2>/dev/null || true
+cleanup_xattrs
+if ! codesign --force --deep --sign - "$APP"; then
+	cleanup_xattrs
+	codesign --force --deep --sign - "$APP"
+fi
+cleanup_xattrs
 
 echo "Installing to $INSTALL_APP..."
 if [[ -e "$INSTALL_APP" ]]; then
@@ -122,10 +129,19 @@ if [[ -e "$INSTALL_APP" ]]; then
 fi
 echo "Replacing existing app at: $INSTALL_APP"
 ditto "$APP" "$INSTALL_APP"
-# The copied bundle can carry FinderInfo metadata from the source build; remove
-# it so the installed copy stays clean without touching the signature.
+ # The top-level bundle and nested helpers can pick up FinderInfo once copied
+ # into a synced folder; remove it so the installed copy stays clean without
+ # touching the (already valid) signature.
 xattr -r -d com.apple.FinderInfo "$INSTALL_APP" 2>/dev/null || true
 echo "Installed: $INSTALL_APP"
+
+# Keep a copy of the built .app in the project so you can inspect / re-launch
+# it from the workspace.
+echo "Copying signed app to $BUILD_DIR/GeoGebra.app ..."
+rm -rf "$BUILD_DIR/GeoGebra.app"
+mkdir -p "$BUILD_DIR"
+ditto "$APP" "$BUILD_DIR/GeoGebra.app"
+xattr -r -d com.apple.FinderInfo "$BUILD_DIR/GeoGebra.app" 2>/dev/null || true
 
 # Refresh LaunchServices and Dock so the replaced bundle's icon/name is not
 # served from the stale cache created for the previous copy at the same path.
@@ -137,7 +153,8 @@ fi
 killall Dock 2>/dev/null || true
 
 echo
-echo "Done: $APP"
+echo "Done. Installed: $INSTALL_APP"
+echo "Workspace copy: $BUILD_DIR/GeoGebra.app"
 echo
 echo "To launch:"
-echo "  open \"$APP\""
+echo "  open \"$INSTALL_APP\""

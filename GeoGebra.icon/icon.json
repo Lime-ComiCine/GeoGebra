@@ -6,44 +6,44 @@
   "fill" : "automatic",
   "groups" : [
     {
-      "blur-material" : 0,
-      "hidden" : false,
+      "blend-mode" : "normal",
+      "blur-material" : 0.5,
       "layers" : [
         {
+          "fill" : "none",
+          "glass" : true,
+          "image-name" : "3_dots_inner.svg",
+          "name" : "3_dots_inner"
+        },
+        {
           "blend-mode" : "normal",
-          "fill-specializations" : [
-            {
-              "idiom" : "square",
-              "value" : "none"
-            }
-          ],
-          "image-name" : "Geogebra.svg",
-          "name" : "Geogebra",
-          "opacity" : 1,
-          "position" : {
-            "scale" : 33.5,
-            "translation-in-points" : [
-              0,
-              0
-            ]
-          }
+          "fill" : {
+            "solid" : "gray:0.30294,1.00000"
+          },
+          "glass" : true,
+          "hidden" : false,
+          "image-name" : "2_dots_outer.svg",
+          "name" : "2_dots_outer",
+          "opacity" : 1
+        },
+        {
+          "image-name" : "1_conic.svg",
+          "name" : "1_conic"
         }
       ],
-      "lighting" : "individual",
-      "name" : "Group",
       "refractivity" : {
         "depth" : 0,
         "enabled" : true,
-        "strength" : 0.1
+        "strength" : 0.5
       },
       "shadow" : {
         "kind" : "neutral",
-        "opacity" : 0.25
+        "opacity" : 0.5
       },
       "specular" : "inside",
       "translucency" : {
         "enabled" : true,
-        "value" : 0
+        "value" : 0.3
       }
     }
   ],

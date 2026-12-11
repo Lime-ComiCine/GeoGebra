@@ -1,0 +1,16 @@
+--- a/main.js
++++ b/main.js
+@@ -187,6 +187,13 @@
+     startUrl += "&lang=" + lang;
+ 
+     win = new BrowserWindow(pref);
++    win.webContents.on('before-input-event', (event, input) => {
++        if (input.type === 'keyDown' && input.meta && (input.key === 'q' || input.key === 'Q' || input.key === 'w' || input.key === 'W')) {
++            event.preventDefault();
++            win.destroy();
++            setTimeout(() => app.exit(0), 10);
++        }
++    });
+     win.removeMenu();
+     win.loadURL(startUrl);
+ 

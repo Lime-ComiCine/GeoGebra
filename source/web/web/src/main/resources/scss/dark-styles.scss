@@ -167,7 +167,10 @@
 
 	.GeoGebraFrame .menuImg,
 	.GeoGebraFrame .toolButton img,
-	.GeoGebraFrame .KeyBoardButton img,
+	.GeoGebraFrame .zoomPanelBtn img,
+	.GeoGebraFrame .matOpenKeyboardBtn img,
+	.GeoGebraFrame .closeTabbedKeyboardButton img,
+	.GeoGebraFrame .moreKeyboardButton img,
 	.GeoGebraFrame .toolbar_icon,
 	.GeoGebraFrame .flatButton img,
 	.GeoGebraFrame .iconButton img,
@@ -189,6 +192,14 @@
 	.GeoGebraFrame .avValue canvas {
 		filter: invert(1) hue-rotate(180deg);
 		mix-blend-mode: lighten;
+	}
+
+	.GeoGebraFrame .zoomPanelBtn {
+		background-color: var(--ggb-surface-2);
+
+		&:hover {
+			background-color: var(--ggb-surface-hover);
+		}
 	}
 
 	.GeoGebraFrame .customScrollbar > div {
